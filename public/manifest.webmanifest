@@ -1,0 +1,17 @@
+{
+  "name": "나도 쿠니처럼 할래!",
+  "short_name": "쿠니처럼",
+  "description": "만 3~7세 아이가 라쿤 쿠니 동화를 보고 아침·저녁 할 일을 스스로 해 보는 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1E2A4A",
+  "theme_color": "#1E2A4A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

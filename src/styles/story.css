@@ -1,0 +1,119 @@
+/* 새 디자인 (2026-12-11 시안): 버튼 4개 화면, 게임 고르기, 체크리스트, 동화책 글 상자, 잠금 화면.
+   .cv = 800×450 그림판. 시안의 치수를 그대로 쓰고, 화면 크기에 맞춰 --u 만큼 늘이고 줄인다. */
+
+/* 글씨체는 4컷 만화와 같은 주아체(base.css). 굵은 글꼴이 없어서 억지로 굵게 그리지 않는다 */
+:root { --cocoa: #5b3a22; font-synthesis-weight: none; }
+
+.cv { --u: min(calc(100cqh / 450), calc(100cqw / 800)); position: absolute; left: 50%; top: 50%; width: calc(800 * var(--u)); height: calc(450 * var(--u)); translate: -50% -50%; color: var(--cocoa); }
+.cv > * { position: absolute; }
+.scene.soft { filter: blur(0.7cqh); scale: 1.04; }
+.scene.soft::after { content: ''; position: absolute; inset: 0; background: rgba(255, 248, 232, 0.28); }
+
+/* 버튼 4개 화면 */
+.mn-obj { width: calc(270 * var(--u)); height: calc(208 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; transition: scale 0.12s, translate 0.12s; }
+.mn-obj:active { scale: 0.94; translate: 0 calc(4 * var(--u)); }
+.mn-obj.o0 { left: calc(206 * var(--u)); top: calc(8 * var(--u)); }
+.mn-obj.o1 { left: calc(496 * var(--u)); top: calc(8 * var(--u)); }
+.mn-obj.o2 { left: calc(206 * var(--u)); top: calc(228 * var(--u)); }
+.mn-obj.o3 { left: calc(496 * var(--u)); top: calc(228 * var(--u)); }
+.mn-halo { position: absolute; left: calc(12 * var(--u)); top: calc(6 * var(--u)); width: calc(246 * var(--u)); height: calc(182 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 250, 225, 0.65) 62%, rgba(255, 250, 225, 0)); }
+.mn-pic { position: relative; width: calc(250 * var(--u)); height: calc(150 * var(--u)); object-fit: contain; object-position: center bottom; margin-bottom: calc(8 * var(--u)); pointer-events: none; animation: mn-bob 3s ease-in-out infinite;
+  filter: drop-shadow(0.5cqh 0 0 #fff) drop-shadow(-0.5cqh 0 0 #fff) drop-shadow(0 0.5cqh 0 #fff) drop-shadow(0 -0.5cqh 0 #fff) drop-shadow(0 1.8cqh 1.4cqh rgba(60, 35, 10, 0.38)); }
+.o1 .mn-pic { animation-delay: -0.7s; }
+.o2 .mn-pic { animation-delay: -1.4s; }
+.o3 .mn-pic { animation-delay: -2.1s; }
+@keyframes mn-bob { 50% { translate: 0 -1.5cqh; } }
+.mn-obj b, .mn-title { position: relative; font-weight: 400; height: calc(44 * var(--u)); line-height: calc(40 * var(--u)); padding: 0 calc(22 * var(--u)); border: calc(2 * var(--u)) solid #d9c09a; border-radius: calc(22 * var(--u)); background: #fffaf0; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(60, 35, 10, 0.22); white-space: nowrap; color: var(--cocoa); }
+.mn-obj b { font-size: calc(24 * var(--u) * var(--ts, 1)); }
+.cv > .mn-title { position: absolute; left: calc(70 * var(--u)); top: calc(22 * var(--u)); margin: 0; font-size: calc(25 * var(--u) * var(--ts, 1)); text-shadow: none; }
+.mn-kuni { left: calc(14 * var(--u)); bottom: calc(8 * var(--u)); width: calc(176 * var(--u)); pointer-events: none; filter: drop-shadow(0 1.6cqh 1.4cqh rgba(60, 35, 10, 0.3)); }
+.mn-bubble { left: calc(48 * var(--u)); top: calc(126 * var(--u)); width: calc(160 * var(--u)); padding: calc(12 * var(--u)) calc(8 * var(--u)); text-align: center; word-break: keep-all; font-size: calc(18 * var(--u) * var(--ts, 1)); line-height: 1.4; background: #fff; border-radius: calc(30 * var(--u)); box-shadow: 0 calc(7 * var(--u)) calc(16 * var(--u)) rgba(60, 35, 10, 0.25); z-index: 2; }
+.mn-bubble::after { content: ''; position: absolute; left: calc(46 * var(--u)); bottom: calc(-17 * var(--u)); width: calc(28 * var(--u)); height: calc(22 * var(--u)); background: #fff; clip-path: polygon(0 0, 100% 0, 22% 100%); }
+
+/* 게임 고르기 */
+.gm-title { left: 50%; top: calc(40 * var(--u)); translate: -50% 0; background: #fffaf0; border: calc(2 * var(--u)) solid #d9c09a; border-radius: calc(26 * var(--u)); padding: calc(8 * var(--u)) calc(28 * var(--u)); font-size: calc(28 * var(--u) * var(--ts, 1)); white-space: nowrap; }
+.gm-row { left: 0; right: 0; top: calc(130 * var(--u)); display: flex; justify-content: center; gap: calc(28 * var(--u)); }
+.gm-card { width: calc(200 * var(--u)); height: calc(230 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(10 * var(--u)); background: #fffaf0; border: calc(3 * var(--u)) solid #d9c09a; border-radius: calc(30 * var(--u)); box-shadow: 0 calc(8 * var(--u)) calc(14 * var(--u)) rgba(60, 35, 10, 0.25); color: var(--cocoa); }
+.gm-card b { font-weight: 400; font-size: calc(24 * var(--u) * var(--ts, 1)); white-space: nowrap; }
+.gm-card small { font-size: calc(15 * var(--u) * var(--ts, 1)); color: var(--soft); }
+.gm-card.soon .gm-pic { opacity: 0.55; }
+.gm-pic { width: calc(160 * var(--u)); height: calc(130 * var(--u)); object-fit: contain; pointer-events: none; }
+
+/* 체크리스트: 나무 판 + 동그란 쿠니 그림 */
+.ck-board { left: calc(36 * var(--u)); top: calc(6 * var(--u)); width: calc(728 * var(--u)); height: calc(438 * var(--u)); filter: drop-shadow(0 2cqh 2cqh rgba(60, 35, 10, 0.35)); pointer-events: none; }
+.ck-head { left: calc(112 * var(--u)); right: calc(112 * var(--u)); top: calc(36 * var(--u)); display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); }
+.ck-head h2 { margin: 0; font-weight: 400; font-size: calc(26 * var(--u) * var(--ts, 1)); white-space: nowrap; }
+.ck-count { font-style: normal; font-size: calc(18 * var(--u) * var(--ts, 1)); color: #2f7d40; white-space: nowrap; }
+.ck-lights { display: flex; gap: calc(1 * var(--u)); }
+.ck-lights i { font-style: normal; font-size: calc(19 * var(--u)); color: #e3d5bb; }
+.ck-lights i.on { color: #ffb300; text-shadow: 0 0 calc(9 * var(--u)) #ffe07a; }
+.ck-items { left: calc(86 * var(--u)); right: calc(86 * var(--u)); top: calc(78 * var(--u)); bottom: calc(40 * var(--u)); display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+.ck-item { display: flex; flex-direction: column; align-items: center; width: calc(124 * var(--u)); color: var(--cocoa); }
+.ck-item span { position: relative; display: block; }
+.ck-pic { width: 100%; height: 100%; object-fit: contain; padding: calc(4 * var(--u)); border-radius: 50%; border: calc(5 * var(--u)) solid #fff; background: #e4f3ff; box-shadow: 0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(60, 35, 10, 0.28); pointer-events: none; }
+.ck-item u { position: absolute; right: calc(-8 * var(--u)); bottom: calc(-3 * var(--u)); border-radius: 50%; background: #fff; box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(60, 35, 10, 0.35), inset 0 0 0 calc(3 * var(--u)) #e2cfa8; }
+.ck-item.on .ck-pic { border-color: #ffd54a; box-shadow: 0 0 0 calc(3 * var(--u)) #fff3b0, 0 0 calc(18 * var(--u)) calc(6 * var(--u)) #ffe27a; }
+.ck-item.on u { background: var(--check) center / 112% no-repeat; box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(60, 35, 10, 0.35); }
+.ck-item b { font-weight: 400; white-space: nowrap; margin-top: calc(3 * var(--u)); }
+.ck-items.roomy .ck-item { height: calc(140 * var(--u)); }
+.ck-items.roomy span { width: calc(100 * var(--u)); height: calc(100 * var(--u)); }
+.ck-items.roomy u { width: calc(42 * var(--u)); height: calc(42 * var(--u)); }
+.ck-items.roomy b { font-size: calc(18 * var(--u) * var(--ts, 1)); }
+.ck-items.many .ck-item { height: calc(108 * var(--u)); }
+.ck-items.many span { width: calc(76 * var(--u)); height: calc(76 * var(--u)); }
+.ck-items.many u { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+.ck-items.many b { font-size: calc(15 * var(--u) * var(--ts, 1)); }
+.ck-item.pop span { animation: ck-pop 0.45s; }
+@keyframes ck-pop { 40% { scale: 1.22; } 70% { scale: 0.92; } }
+
+/* 동화책: 낮·밤 색, 책 위의 보호자 팁 책갈피, 글 상자 안의 재생 버튼 */
+.bk-veil { position: absolute; inset: 0; pointer-events: none; }
+.bk-view.am .bk-veil { background: rgba(255, 214, 130, 0.34); }
+.bk-view.pm .bk-veil { background: rgba(28, 36, 92, 0.45); }
+.bk-book { top: 9cqh; }
+.bk-page { height: 63cqh; }
+.bk-panel.big { box-shadow: 0 0 0 1.1cqh #ffc928, 0 0 3cqh 1cqh rgba(255, 201, 40, 0.8); }
+.bk-tip { right: 3cqh; top: -8.6cqh; max-width: 30cqh; padding: 0.4cqh 1.8cqh 0.4cqh 0.8cqh; background: #fff; border: 0.5cqh solid var(--cocoa); border-radius: 5cqh; box-shadow: none; rotate: 0deg; text-align: center; }
+.bk-tip-head::before { content: none; }
+/* 만화 제목: 노란 젤리 알약 + 하얀 별 */
+.bk-title { position: absolute; left: 50%; top: -8.6cqh; translate: -50% 0; margin: 0; display: flex; align-items: center; gap: 1.6cqh; padding: 0.3cqh 2.2cqh; white-space: nowrap; font-weight: 400; font-size: calc(4.2cqh * var(--ts, 1)); line-height: 1.3; color: var(--cocoa); background: #ffd95c; border: 0.5cqh solid var(--cocoa); border-bottom-width: 1.1cqh; border-radius: 5cqh; }
+.bk-title::before, .bk-title::after { content: ''; width: 4.6cqh; height: 4.6cqh; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' stroke='%235b3a22' stroke-width='1.8' stroke-linejoin='round' d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.bk-title[hidden] { display: none; }
+/* 보호자 팁: 흰 말풍선 + 노란 동그라미 전구 */
+.bk-tip-line { display: block; position: relative; padding-left: 4.6cqh; }
+.bk-tip-line + .bk-tip-line { margin-top: 0.6cqh; }
+.bk-tip-line::before { content: '✅'; position: absolute; left: 0; }
+.bk-tip-head { display: flex; align-items: center; justify-content: center; gap: 1cqh; }
+.bk-bulb { display: inline-flex; align-items: center; justify-content: center; width: 4.6cqh; height: 4.6cqh; border-radius: 50%; background: #ffd54f; font-size: 0.85em; }
+.bk-tip:not(.open)::after { content: ''; position: absolute; left: 4cqh; bottom: -1.2cqh; width: 1.6cqh; height: 1.6cqh; background: #fff; border-right: 0.5cqh solid var(--cocoa); border-bottom: 0.5cqh solid var(--cocoa); rotate: 45deg; }
+.bk-tip.open { top: -8.6cqh; width: 70cqh; max-width: 70cqh; rotate: 0deg; padding: 1.4cqh 2.4cqh; border-radius: 3cqh; text-align: left; box-shadow: 0 1.4cqh 2.6cqh rgba(30, 15, 0, 0.35); }
+.bk-band { display: flex; align-items: center; gap: 2.6cqh; bottom: 2cqh; width: min(130cqh, 82%); height: 19cqh; padding: 1cqh 3cqh 1cqh 2cqh; background: #fff6df; border: 0.6cqh solid var(--cocoa); border-radius: 5cqh; }
+.bk-text { flex: 1; font-size: calc(4.3cqh * var(--ts, 1)); text-align: left; color: var(--cocoa); }
+.bk-play { flex: none; width: 13cqh; height: 13cqh; border-radius: 50%; display: grid; place-items: center; }
+/* 읽는 중에는 멈춤 아이콘, 멈추면 재생 아이콘 (두 아이콘은 같은 모양) */
+.bk-play:not(.paused) .ic-resume, .bk-play.paused .ic-stop { display: none; }
+.bk-arrow { border: 0; background: none; box-shadow: none; filter: drop-shadow(0 0.8cqh 1cqh rgba(30, 15, 0, 0.35)); }
+.bk-arrow.right img { transform: scaleX(-1); }
+
+/* 잠금 화면 */
+.screen.lock { justify-content: center; gap: 2cqh; color: #fff; text-shadow: 0 0.3cqh 0.8cqh rgba(0, 0, 0, 0.6); }
+.screen.lock > :not(.scene) { position: relative; z-index: 1; }
+.lk-bg { filter: blur(1cqh) brightness(0.42) saturate(0.8); scale: 1.05; }
+.lk-kuni { height: 36cqh; pointer-events: none; }
+.lk-text { margin: 0; font-size: calc(5cqh * var(--ts, 1)); }
+.lk-mission { margin: 0; font-size: calc(3.6cqh * var(--ts, 1)); color: #ffe07a; background: rgba(10, 16, 40, 0.5); padding: 0.8cqh 3cqh; border-radius: 3cqh; }
+.screen.lock > .lk-zzz { position: absolute; left: 58%; top: 12cqh; font-size: calc(6cqh * var(--ts, 1)); animation: lk-float 3s ease-in-out infinite; }
+@keyframes lk-float { 50% { translate: 2cqh -3cqh; opacity: 0.6; } }
+.lk-hold { overflow: hidden; touch-action: none; background: rgba(10, 16, 40, 0.55); color: #fff; font-size: calc(3cqh * var(--ts, 1)); padding: 1.4cqh 4cqh; border-radius: 4cqh; }
+.lk-hold::after { content: ''; position: absolute; inset: 0; background: rgba(255, 200, 58, 0.45); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.lk-hold.holding::after { transition: transform var(--hold-ms, 1s) linear; transform: scaleX(1); }
+
+/* 부모 메뉴: 줄이 늘어서 간격을 줄인다 */
+.panel { width: 96cqh; max-height: 97cqh; overflow-y: auto; gap: 1cqh; padding: 2.2cqh 4cqh; }
+.panel.wide { width: 128cqh; }
+.panel .row { padding-top: 1cqh; }
+.row button.on { background: var(--leaf); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-pic, .ck-item.pop span, .screen.lock > .lk-zzz { animation: none; }
+}

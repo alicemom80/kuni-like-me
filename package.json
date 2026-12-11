@@ -1,0 +1,22 @@
+{
+  "name": "kuni-like-me",
+  "private": true,
+  "version": "0.1.0",
+  "description": "나도 쿠니처럼 할래! — 만 3~7세 아침·저녁 스스로 하기 동화 웹앱",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "voice:azure": "node scripts/azure-voice.mjs"
+  },
+  "devDependencies": {
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "@fontsource/jua": "^5.3.0"
+  }
+}

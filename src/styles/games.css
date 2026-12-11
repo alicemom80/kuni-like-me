@@ -1,0 +1,70 @@
+/* 양치 놀이·손 씻기 놀이 (쿠니네 하루 습관 앱에서 가져옴) */
+.g-layer { position: absolute; inset: 0; pointer-events: none; }
+.bubble-pop { position: absolute; width: 8cqh; height: 8cqh; transform: translate(-50%, -50%); animation: bubble-up 0.9s ease-out forwards; }
+.tap-me { animation: tap-me 1.1s ease-in-out infinite; }
+@keyframes wobble { 50% { rotate: 8deg; } }
+@keyframes bubble-up { to { translate: 0 -8cqh; opacity: 0; scale: 1.4; } }
+@keyframes tap-me { 50% { scale: 1.08; filter: drop-shadow(0 0 2cqh rgba(255, 210, 80, 0.95)); } }
+
+/* 충치세균 물리치기: 쿠니(왼쪽), 큰 카드(가운데), 컵·거품(오른쪽), 남은 세균(위), 안내 글(아래) */
+.tg { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.tg > * { position: absolute; }
+.tg-bg { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tg-kuni { left: calc(50% - 77cqh); bottom: 15cqh; width: 40cqh; height: 42cqh; object-fit: contain; z-index: 2; pointer-events: none; }
+/* 말풍선은 왼쪽 위 다시 듣기 버튼 아래에 */
+.tg-say { left: calc(50% - 77cqh); top: 26cqh;width: 38cqh; box-sizing: border-box; padding: 2cqh; background: #fff; border: 0.6cqh solid var(--ink); border-radius: 4cqh; font-size: calc(4.2cqh * var(--ts, 1)); line-height: 1.35; text-align: center; white-space: pre-line; z-index: 2; }
+.tg-caption { left: 50%; bottom: 2cqh; transform: translateX(-50%); padding: 1.2cqh 5cqh; background: var(--sun); border: 0.6cqh solid var(--ink); border-radius: 8cqh; font-size: calc(4.8cqh * var(--ts, 1)); white-space: nowrap; z-index: 4; }
+.tg > .tg-card { left: 50%; top: 16cqh; width: 70cqh; height: 70cqh; transform: translateX(-50%); box-sizing: border-box; background: var(--card); border: 0.7cqh solid var(--ink); border-radius: 5cqh; box-shadow: 0 1.2cqh 0 rgba(58, 42, 28, 0.25); z-index: 3; }
+.tg-card > * { position: absolute; }
+.tg-deco { object-fit: contain; pointer-events: none; }
+.tg-deco-cup { right: calc(50% - 68cqh); bottom: 8cqh; width: 26cqh; height: 30cqh; }
+.tg-deco-bubbles { right: calc(50% - 64cqh); top: 28cqh; width: 18cqh; }
+
+.tg-paste-brush { left: 2cqh; top: 6cqh; width: 46cqh; height: 46cqh; object-fit: contain; }
+.tg-tube { right: 3cqh; top: 4cqh; width: 24cqh; height: 24cqh; }
+.tg-tube .pic, .tg-cup .pic { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.tg-pea { right: 4cqh; bottom: 4cqh; display: flex; align-items: center; gap: 2cqh; padding: 1.5cqh 3cqh; background: #eaf8e6; border: 0.6cqh solid var(--leaf); border-radius: 4cqh; font-size: calc(4.2cqh * var(--ts, 1)); white-space: nowrap; }
+.tg-pea img { width: 9cqh; height: 9cqh; }
+
+.tg-bar { left: 50%; top: 1.5cqh; transform: translateX(-50%); display: flex; align-items: center; gap: 1.4cqh; padding: 0.8cqh 3cqh; background: var(--card); border: 0.6cqh solid var(--ink); border-radius: 8cqh; font-size: calc(3.8cqh * var(--ts, 1)); white-space: nowrap; z-index: 4; }
+.tg-count { width: 8cqh; height: 8cqh; display: grid; place-items: center; }
+.tg-count img { width: 100%; height: 100%; object-fit: contain; }
+.tg-count.now { scale: 1.2; filter: drop-shadow(0 0 1.2cqh #ffb000); }
+.tg-count.done { background: #fff3b8; border-radius: 50%; }
+.tg-board { touch-action: none; overflow: hidden; cursor: grab; }
+.tg > .tg-board.hint { border-color: #e0a800; box-shadow: 0 0 3cqh #ffd250; }
+.tg-board > .tg-mouth-box { inset: 1cqh; }
+.tg-mouth, .tg-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.tg-germ { position: absolute; width: 22%; transform: translate(-50%, -50%); animation: wobble 1.6s ease-in-out infinite; }
+.tg-germ.run { animation: germ-run 0.9s ease-in forwards; }
+@keyframes germ-run { 30% { scale: 1.2; } to { translate: 30cqh -30cqh; rotate: 60deg; opacity: 0; } }
+/* 칫솔: 솔 부분이 손가락 위치에 오게 */
+.tg-tool { left: 44%; top: 46%; width: 42%; transform: translate(-70%, -28%); pointer-events: none; }
+.tg-tool.demo { animation: scrub 1.2s linear infinite; }
+@keyframes scrub { 25% { translate: 3cqh -2cqh; } 50% { translate: 0 -4cqh; } 75% { translate: -3cqh -2cqh; } }
+.tg-notes { right: calc(50% - 60cqh); top: 18cqh; display: flex; gap: 4cqh; font-size: 7cqh; color: #2f7fd6; text-shadow: 0 0 1cqh #fff; pointer-events: none; }
+.tg-notes span { animation: note 1.4s ease-in-out infinite; }
+.tg-notes span:nth-child(2) { animation-delay: 0.45s; }
+.tg-notes span:nth-child(3) { animation-delay: 0.9s; }
+@keyframes note { 50% { translate: 0 -3cqh; rotate: 12deg; } }
+
+.tg-cup { left: 14cqh; top: 12cqh; width: 40cqh; height: 44cqh; }
+/* 손 헹구며 열까지 세기: 위에 물, 가운데 손, 오른쪽 위 큰 숫자, 아래 물방울 10칸 */
+.tg-water { left: 6cqh; top: 3cqh; width: 24cqh; height: 20cqh; object-fit: contain; animation: pour 0.7s linear infinite; }
+@keyframes pour { 50% { translate: 0 2cqh; } }
+.tg-hands, .tg-foam { left: 8cqh; top: 20cqh; width: 52cqh; height: 38cqh; object-fit: contain; }
+.tg-foam { transition: opacity 0.8s; }
+.tg-number { right: 5cqh; top: 2cqh; font-size: 19cqh; line-height: 1; color: #2f7fd6; }
+.tg-drops { left: 50%; bottom: 3cqh; transform: translateX(-50%); display: flex; gap: 1.2cqh; }
+.tg-drops i { width: 4cqh; height: 4cqh; border-radius: 50%; background: #fff; border: 0.4cqh solid var(--ink); }
+.tg-drops i.on { background: #4fb3f0; }
+.tg > .tg-win { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqh; font-size: calc(5.6cqh * var(--ts, 1)); }
+.tg-win > * { position: static; }
+.tg-lessons { display: flex; gap: 2cqh; }
+.tg-lesson { display: flex; flex-direction: column; align-items: center; gap: 1.5cqh; width: 20cqh; padding: 2cqh 0; background: #eaf8e6; border: 0.5cqh solid var(--leaf); border-radius: 3cqh; font-size: calc(3.6cqh * var(--ts, 1)); }
+.tg-lesson img { width: 15cqh; height: 15cqh; object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-germ, .tg-tool.demo, .tg-notes span, .tg-water, .tap-me { animation: none; }
+  .tg-germ.run { opacity: 0; }
+}
