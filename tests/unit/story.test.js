@@ -9,8 +9,11 @@ const voiceFile = (id) => fileURLToPath(new URL(`../../public/audio/voice/${id}.
 // 대사 문서는 내 컴퓨터에만 있다 (GitHub에 올린 앱 폴더에는 없음) → 없으면 건너뛴다
 const LINES_FILE = fileURLToPath(new URL('../../../../../문서/쿠니처럼-할래-대사.md', import.meta.url));
 const ROW = /^\|\s*([a-z0-9-]+)\s*\|\s*쿠니\s*\|\s*(.+?)\s*\|\s*$/;
+// 문서의 대사는 읽는 소리에 맞춰 적은 글자(할 쑤, 둘께)다. 화면 글(할 수, 둘게)과 비교할 때는 되돌려서 본다
+const SOUND_SPELLINGS = [['할 쑤', '할 수'], ['둘께', '둘게'], ['기다릴께', '기다릴게'], ['쉴께', '쉴게']];
+const fromSound = (text) => SOUND_SPELLINGS.reduce((t, [sound, shown]) => t.replaceAll(sound, shown), text);
 const docLines = existsSync(LINES_FILE)
-  ? new Map(readFileSync(LINES_FILE, 'utf8').split(/\r?\n/).map((r) => r.match(ROW)).filter(Boolean).map(([, id, text]) => [id, text]))
+  ? new Map(readFileSync(LINES_FILE, 'utf8').split(/\r?\n/).map((r) => r.match(ROW)).filter(Boolean).map(([, id, text]) => [id, fromSound(text)]))
   : null;
 
 describe('이야기 데이터', () => {
