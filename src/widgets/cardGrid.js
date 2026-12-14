@@ -11,7 +11,7 @@ export function cardNode(storyId, { id, number, label, onclick }) {
   return h(
     'button',
     { class: `od-card press${number ? ' placed' : ''}`, 'aria-label': label, onclick },
-    art('scene', id, { class: 'od-pic' }),
+    art('card', id, { class: 'od-pic' }),
     h('span', { class: 'od-name' }, sceneOf(storyId, id).card),
     number ? h('b', { class: 'od-num' }, String(number)) : null,
   );

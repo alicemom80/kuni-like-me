@@ -1,7 +1,7 @@
 // 그림 주소: public/images/<종류>/<이름>.webp
 const FOLDERS = Object.freeze({
   background: 'backgrounds', character: 'characters', prop: 'props', icon: 'icons',
-  sticker: 'stickers', scene: 'scenes', comic: 'comics', ui: 'ui', step: 'steps',
+  sticker: 'stickers', scene: 'scenes', card: 'cards', comic: 'comics', ui: 'ui', step: 'steps',
 });
 
 export function artUrl(kind, name) {
