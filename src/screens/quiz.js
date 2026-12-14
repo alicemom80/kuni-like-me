@@ -1,9 +1,10 @@
-// O·X 퀴즈 (게임하기): 4문제.
+// O·X 퀴즈 (게임하기): 문제 모음(이야기마다 20개)에서 할 때마다 10문제를 섞어 낸다.
 // 쿠니가 문제를 읽어 주면 ⭕ 또는 ❌ 를 누른다. 맞아도 틀려도 쿠니가 바른 행동을 알려 준다(혼내지 않는다).
 // 풀이를 다 들으면 저절로 다음 문제로. 다 풀면 "다른 놀이" 버튼이 나온다.
 import { h, art } from '@공통/widgets/dom.js';
 import { artUrl } from '../art/registry.js';
 import { STORIES, LINES, QUIZ, sceneOf } from '../data/story.js';
+import { pickQuiz } from '../logic/quizPick.js';
 
 const NEXT_MS = 900; // 풀이를 듣고 이만큼 쉬었다가 다음 문제
 
@@ -17,7 +18,7 @@ export const quizScreen = {
   },
   render(root, app, { story: storyId }) {
     const story = STORIES[storyId];
-    const items = QUIZ[storyId];
+    const items = pickQuiz(QUIZ[storyId], story.scenes.map((s) => s.id));
     let index = 0;
     let answered = false;
     const here = () => app.current?.name === 'quiz';
