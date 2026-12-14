@@ -3,7 +3,7 @@ import { h, art } from '@공통/widgets/dom.js';
 import { artUrl } from '../art/registry.js';
 import { playSong, stopSong, duckSong } from '../audio/song.js';
 import { germsGone } from '../logic/brushing.js';
-import { rubbable, spawnBubble, idleHint, wait } from './kit.js';
+import { rubbable, spawnBubble, idleHint, wait, localPoint } from './kit.js';
 
 const GERM_COLORS = ['green', 'purple', 'orange'];
 const RUB_WEIGHT = 0.3; // 한 곳의 세균을 다 쫓으려면 그만큼 오래 문질러야 한다
@@ -65,11 +65,11 @@ function createBoard(app, session, { onRubbed, onCleared }, { images, spots, too
     if (session.stopped) return;
     onRubbed();
     board.classList.remove('hint');
-    const box = board.getBoundingClientRect();
-    if (tool && box.width) {
+    if (tool && board.getBoundingClientRect().width) {
+      const at = localPoint(board, e);
       tool.classList.remove('demo');
-      tool.style.left = `${((e.clientX - box.left) / box.width) * 100}%`;
-      tool.style.top = `${((e.clientY - box.top) / box.height) * 100}%`;
+      tool.style.left = `${at.x * 100}%`;
+      tool.style.top = `${at.y * 100}%`;
     }
     progress = Math.min(1, progress + amount * RUB_WEIGHT);
     bubbleBudget += amount * RUB_WEIGHT;

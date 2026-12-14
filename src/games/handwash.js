@@ -80,7 +80,7 @@ async function towelStep(ui, app, session) {
 async function winStep(ui, app) {
   ui.root.append(winCard('손 세균을 물리쳤어!', [
     ['prop', 'prop-soap', '비누로'],
-    ['step', IMAGES[STEPS - 1], '손톱 밑까지'],
+    ['step', 'handwash-clean', '손톱 밑까지'],
     ['prop', 'prop-towel', '물기 닦기'],
   ]));
   ui.kuni.src = artUrl('character', 'kuni-clap');

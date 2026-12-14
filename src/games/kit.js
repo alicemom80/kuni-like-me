@@ -8,6 +8,18 @@ const RUB_SCREENS = 2.5; // 판 너비의 이 배만큼 문지르면 한 그림�
 
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * 손가락이 el 안 어디쯤인지 (0~1, 왼쪽 위가 0,0).
+ * 세로로 든 휴대폰은 화면 전체를 시계 방향으로 90도 눕혀 보여 주므로(base.css) 화면 좌표의 가로·세로가 el 의 세로·가로와 바뀐다.
+ */
+export function localPoint(el, e) {
+  const box = el.getBoundingClientRect();
+  const across = (e.clientX - box.left) / box.width;
+  const down = (e.clientY - box.top) / box.height;
+  const turned = typeof matchMedia === 'function' && matchMedia('(orientation: portrait)').matches;
+  return turned ? { x: down, y: 1 - across } : { x: across, y: down };
+}
+
 /** 놀이 하나의 묶음: 화면을 떠나면 stop() → 타이머를 모두 멈추고, 남은 단계는 진행하지 않는다 */
 export function createSession() {
   const cleanups = [];
@@ -59,8 +71,9 @@ export function spawnBubble(layer, e) {
   const box = layer.getBoundingClientRect();
   if (!box.width) return;
   const bubble = art('prop', 'prop-bubbles', { class: 'bubble-pop' });
-  bubble.style.left = `${((e.clientX - box.left) / box.width) * 100}%`;
-  bubble.style.top = `${((e.clientY - box.top) / box.height) * 100}%`;
+  const at = localPoint(layer, e);
+  bubble.style.left = `${at.x * 100}%`;
+  bubble.style.top = `${at.y * 100}%`;
   layer.append(bubble);
   setTimeout(() => bubble.remove(), BUBBLE_MS);
 }
