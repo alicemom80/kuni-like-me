@@ -50,7 +50,7 @@
 .ck-items { left: calc(86 * var(--u)); right: calc(86 * var(--u)); top: calc(78 * var(--u)); bottom: calc(40 * var(--u)); display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
 .ck-item { display: flex; flex-direction: column; align-items: center; width: calc(124 * var(--u)); color: var(--cocoa); }
 .ck-item span { position: relative; display: block; }
-.ck-pic { width: 100%; height: 100%; object-fit: contain; padding: calc(4 * var(--u)); border-radius: 50%; border: calc(5 * var(--u)) solid #fff; background: #e4f3ff; box-shadow: 0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(60, 35, 10, 0.28); pointer-events: none; }
+.ck-pic { box-sizing: border-box; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: calc(5 * var(--u)) solid #fff; background: #e4f3ff; box-shadow: 0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(60, 35, 10, 0.28); pointer-events: none; }
 .ck-item u { position: absolute; right: calc(-8 * var(--u)); bottom: calc(-3 * var(--u)); border-radius: 50%; background: #fff; box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(60, 35, 10, 0.35), inset 0 0 0 calc(3 * var(--u)) #e2cfa8; }
 .ck-item.on .ck-pic { border-color: #ffd54a; box-shadow: 0 0 0 calc(3 * var(--u)) #fff3b0, 0 0 calc(18 * var(--u)) calc(6 * var(--u)) #ffe27a; }
 .ck-item.on u { background: var(--check) center / 112% no-repeat; box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(60, 35, 10, 0.35); }

@@ -22,7 +22,7 @@ export const checklistScreen = {
         'button',
         { class: 'ck-item', 'aria-label': scene.card, onclick: () => tap(id) },
         h('span', {},
-          art('character', scene.kuni, { class: 'ck-pic' }),
+          art('card', id, { class: 'ck-pic' }), // 순서 카드와 같은 그림
           h('u', { style: `--check:url("${artUrl('ui', 'check')}")` })),
         h('b', {}, scene.card),
       );
