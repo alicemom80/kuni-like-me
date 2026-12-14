@@ -6,9 +6,12 @@ import { allChecked } from '../logic/checklist.js';
 import { holdable, consumeHeld, PARENT_HOLD_MS } from '../widgets/hold.js';
 
 const HOLD_TIP = '1초간 꾹 눌러주세요';
-const PICTURE = Object.freeze({ width: 1344, height: 756 });
+// 넓은 그림(pick-screen-wide): 예전 그림(1344×756) 양옆을 늘린 것. 가운데에 예전 그림이 그대로 있다.
+// 길쭉한 폰에서는 화면을 꽉 채우고, 덜 길쭉한 화면에서는 늘린 양옆만 잘린다 (kuni.css .pk-cv)
+const PICTURE = Object.freeze({ width: 1796, height: 756 });
+const CENTER_LEFT = 226; // 넓은 그림 속 예전 그림의 왼쪽 끝
 
-// 누름 칸 자리: 그림 속 [왼쪽, 위, 너비, 높이] (그림 픽셀)
+// 누름 칸 자리: 예전 그림 속 [왼쪽, 위, 너비, 높이] (그림 픽셀)
 const SPOTS = Object.freeze({
   am: [147, 70, 500, 452],
   pm: [697, 70, 500, 452],
@@ -19,7 +22,7 @@ const SPOTS = Object.freeze({
 
 function place([left, top, width, height]) {
   const pct = (value, whole) => `${((value / whole) * 100).toFixed(3)}%`;
-  return `left:${pct(left, PICTURE.width)};top:${pct(top, PICTURE.height)};`
+  return `left:${pct(left + CENTER_LEFT, PICTURE.width)};top:${pct(top, PICTURE.height)};`
     + `width:${pct(width, PICTURE.width)};height:${pct(height, PICTURE.height)}`;
 }
 
@@ -53,11 +56,11 @@ export const pickScreen = {
 
     root.append(
       // 화면 비율이 달라 남는 자리는 같은 그림을 흐리게 채운다
-      h('div', { class: 'scene pk-blur' }, art('background', 'pick-screen', { class: 'scene-bg' })),
+      h('div', { class: 'scene pk-blur' }, art('background', 'pick-screen-wide', { class: 'scene-bg' })),
       h(
         'div',
-        { class: 'cv' },
-        art('background', 'pick-screen', { class: 'pk-picture', alt: LINES['pick-story'] }),
+        { class: 'cv pk-cv' },
+        art('background', 'pick-screen-wide', { class: 'pk-picture', alt: LINES['pick-story'] }),
         ...STORY_IDS.map(card),
         settings,
         spot('replay', 'pk-round', '다시 듣기', tap(guide)),

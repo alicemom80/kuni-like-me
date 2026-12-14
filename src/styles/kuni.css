@@ -34,6 +34,8 @@
 
 .pk-blur { filter: blur(1.2cqh) brightness(0.9) saturate(0.9); scale: 1.08; }
 .pk-picture { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* 넓은 그림판(1796×756): 화면 높이를 꽉 채우되, 가운데 예전 그림(1344 너비)은 잘리지 않게 */
+.cv.pk-cv { --pu: min(calc(100cqw / 1344), max(calc(100cqh / 756), calc(100cqw / 1796))); width: calc(1796 * var(--pu)); height: calc(756 * var(--pu)); }
 /* 그림 위의 투명한 누름 칸. 누르는 동안만 살짝 밝아진다 */
 .pk-spot { padding: 0; background: transparent; border: 0; border-radius: calc(26 * var(--u)); }
 .pk-spot:active, .pk-spot.holding { background: rgba(255, 255, 255, 0.28); }
